@@ -1,0 +1,1091 @@
+/* ==========================================================================
+   ZENIC – PREMIUM AIR CARE LANDING PAGE
+   --------------------------------------------------------------------------
+   Role: Principal Frontend Engineer & Creative Director
+   Theme: Luxury, Calm, Minimalist, International
+   Version: 1.0.0
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS RESET & NORMALIZATION (ADVANCED)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-body);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    user-select: none;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    outline: none;
+    border: none;
+    background: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: var(--transition-standard);
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background-color: var(--color-primary-light);
+    color: var(--color-text-dark);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* ==========================================================================
+   2. DESIGN SYSTEM & TOKENS (:ROOT)
+   ========================================================================== */
+
+:root {
+    /* 🎨 Color Palette - Nature & Luxury */
+    --color-primary-dark: #1F2937;  /* Deep Charcoal */
+    --color-primary-main: #374151;  /* Slate */
+    --color-primary-light: #9CA3AF; /* Silver Mist */
+    
+    --color-accent: #5D737E;        /* Muted Teal (Calm) */
+    --color-accent-hover: #4B5E66;
+    --color-accent-soft: #E0E7EB;
+    
+    --color-bg-main: #FAFAFA;       /* Off-White Paper */
+    --color-bg-secondary: #F3F4F6;  /* Light Grey */
+    --color-bg-dark: #111827;       /* Footer BG */
+    
+    --color-text-heading: #111827;
+    --color-text-body: #4B5563;
+    --color-text-muted: #9CA3AF;
+    --color-text-light: #F9FAFB;
+
+    --color-success: #10B981;
+    --color-border: #E5E7EB;
+    
+    /* 🎨 Gradients & Overlays */
+    --gradient-hero: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+    --gradient-cta: linear-gradient(135deg, #5D737E 0%, #3F525C 100%);
+    --overlay-glass: rgba(255, 255, 255, 0.7);
+    --overlay-glass-border: rgba(255, 255, 255, 0.5);
+
+    /* 🔤 Typography - Scale & Weights */
+    --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    --text-xs: 0.75rem;   /* 12px */
+    --text-sm: 0.875rem;  /* 14px */
+    --text-base: 1rem;    /* 16px */
+    --text-lg: 1.125rem;  /* 18px */
+    --text-xl: 1.25rem;   /* 20px */
+    --text-2xl: 1.5rem;   /* 24px */
+    --text-3xl: 2rem;     /* 32px */
+    --text-4xl: 2.5rem;   /* 40px */
+    --text-5xl: 3.5rem;   /* 56px */
+    --text-6xl: 4.5rem;   /* 72px */
+
+    --font-light: 300;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* 🧱 Spacing System */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --spacing-2xl: 8rem;
+    
+    --container-padding: clamp(1.5rem, 5vw, 5rem);
+    --container-max-width: 1280px;
+
+    /* 🌫 Shadows (Elevation) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --shadow-float: 0 25px 50px -12px rgba(93, 115, 126, 0.15);
+    --shadow-glow: 0 0 20px rgba(93, 115, 126, 0.3);
+
+    /* ⏱ Transitions & Animation */
+    --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-standard: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* 🧱 Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY & BASE ELEMENTS
+   ========================================================================== */
+
+body {
+    font-family: var(--font-family-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-base);
+    color: var(--color-text-heading);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, var(--text-6xl));
+    font-weight: var(--font-semibold);
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, var(--text-4xl));
+    font-weight: var(--font-medium);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-medium);
+    margin-bottom: var(--spacing-xs);
+}
+
+p {
+    font-size: clamp(var(--text-base), 1.5vw, var(--text-lg));
+    color: var(--color-text-body);
+    font-weight: var(--font-light);
+    margin-bottom: var(--spacing-md);
+    max-width: 65ch;
+}
+
+/* Base Button Styling */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-standard);
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary {
+    background-color: var(--color-text-heading);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-accent);
+    transition: width var(--transition-standard);
+    z-index: -1;
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.btn-primary:hover::before {
+    width: 100%;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-heading);
+    border: 1px solid var(--color-border);
+    margin-left: var(--spacing-sm);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-text-heading);
+}
+
+/* ==========================================================================
+   4. NAVBAR COMPONENT
+   ========================================================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.25rem 0;
+    transition: padding var(--transition-standard), background var(--transition-standard);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Shrink State (Can be triggered via JS class later, styled preemptively) */
+.navbar.scrolled {
+    padding: 0.75rem 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    z-index: 10;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+    transition: transform var(--transition-spring);
+}
+
+.brand:hover .logo {
+    transform: rotate(10deg);
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: var(--font-bold);
+    letter-spacing: 0.1em;
+    color: var(--color-text-heading);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav-links a:not(.btn-nav) {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-body);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links a:not(.btn-nav)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-text-heading);
+    transition: width var(--transition-standard);
+}
+
+.nav-links a:not(.btn-nav):hover {
+    color: var(--color-text-heading);
+}
+
+.nav-links a:not(.btn-nav):hover::after {
+    width: 100%;
+}
+
+.btn-nav {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-text-heading);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all var(--transition-standard);
+}
+
+.btn-nav:hover {
+    background-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 80px; /* Offset for fixed navbar */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+    padding-bottom: var(--spacing-lg);
+    overflow: hidden;
+}
+
+/* Background Texture for Hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(93, 115, 126, 0.1) 0%, rgba(255,255,255,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.hero h1 {
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    background: linear-gradient(to right, var(--color-text-heading), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 0.2rem; /* Fix clipped descenders */
+}
+
+.hero p {
+    font-size: 1.125rem;
+    color: var(--color-text-body);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-visual img {
+    max-width: 100%;
+    width: 500px;
+    height: auto;
+    border-radius: var(--radius-xl); /* Matches premium aesthetic */
+    /* Luxury Image Masking/Shape */
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    
+    transform: scale(0.95);
+    opacity: 0;
+    animation: scaleIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards, float 6s ease-in-out infinite 2s;
+    box-shadow: var(--shadow-float);
+}
+
+/* Decorative Circle behind image */
+.hero-visual::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-accent-soft);
+    border-radius: 50%;
+    z-index: -1;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: blur(60px);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   6. TRUSTED LOGOS SECTION
+   ========================================================================== */
+
+.trusted {
+    padding: var(--spacing-lg) var(--container-padding);
+    background-color: white;
+    text-align: center;
+    border-bottom: 1px solid var(--color-bg-secondary);
+}
+
+.trusted h2 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+    font-weight: var(--font-medium);
+    margin-bottom: var(--spacing-md);
+}
+
+.trusted-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    flex-wrap: wrap;
+}
+
+.trusted-logos img {
+    height: 32px;
+    width: auto;
+    filter: grayscale(100%) opacity(0.6);
+    transition: all var(--transition-slow);
+    cursor: default;
+}
+
+.trusted-logos img:hover {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   7. ABOUT SECTION
+   ========================================================================== */
+
+.about {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--container-padding);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+}
+
+.about-text {
+    padding-right: var(--spacing-md);
+}
+
+.about-text h2 {
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+}
+
+.about-text p {
+    color: var(--color-text-body);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.about-points {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.about-points li {
+    display: flex;
+    align-items: center;
+    font-size: var(--text-base);
+    color: var(--color-primary-main);
+    font-weight: var(--font-medium);
+}
+
+/* Styling the checkmarks even though they are text in HTML, we enhance them */
+.about-points li {
+    position: relative;
+    padding-left: 0;
+}
+
+/* Note: HTML uses textual "✔". To make it premium, we rely on font, or could replace with CSS icon if allowed content change. 
+   Since HTML is fixed, we style the font. */
+
+.about-image {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    transition: transform var(--transition-slow);
+}
+
+.about-image:hover img {
+    transform: scale(1.03);
+}
+
+/* Decorative border frame */
+.about-image::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-lg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   8. PRODUCTS SECTION
+   ========================================================================== */
+
+.products {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-2xl) var(--container-padding);
+    text-align: center;
+}
+
+.section-desc {
+    margin: 0 auto var(--spacing-xl) auto;
+    color: var(--color-text-muted);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Interaction for JS Toggle */
+.product-grid.hidden {
+    display: none;
+}
+
+/* Reveal Animation Class (JS will remove hidden, maybe add this) */
+.product-grid.visible {
+    display: grid;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.product-card {
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    transition: all var(--transition-standard);
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-accent-soft);
+}
+
+.product-card img {
+    height: 250px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: var(--spacing-sm);
+    transition: transform var(--transition-spring);
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.product-card:hover img {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    color: var(--color-text-heading);
+    margin-bottom: var(--spacing-xs);
+}
+
+.product-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* "Selengkapnya" Button Container */
+.more-products {
+    margin-top: var(--spacing-md);
+}
+
+#btnMore {
+    /* Extending base btn styles specifically for this id if needed */
+    min-width: 200px;
+}
+
+/* ==========================================================================
+   9. TESTIMONIALS SECTION
+   ========================================================================== */
+
+.testimonials {
+    padding: var(--spacing-2xl) var(--container-padding);
+    background-color: white;
+    position: relative;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.testimonial-card {
+    background-color: var(--color-bg-main);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    position: relative;
+    transition: transform var(--transition-standard), box-shadow var(--transition-standard);
+    border: 1px solid transparent;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-accent-soft);
+    background-color: white;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    font-size: 1.125rem;
+    color: var(--color-primary-main);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+/* Large Quote Mark Decoration */
+.testimonial-card::before {
+    content: '“';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 6rem;
+    color: var(--color-accent-soft);
+    font-family: serif;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.testimonial-card h4 {
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+    display: inline-block;
+}
+
+/* ==========================================================================
+   10. CTA SECTION
+   ========================================================================== */
+
+.cta {
+    padding: var(--spacing-2xl) var(--container-padding);
+    background: var(--gradient-cta);
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* CTA Background Effect */
+.cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/noise.png'); /* Fallback or noise if avail */
+    opacity: 0.05;
+}
+
+.cta h2 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    z-index: 2;
+}
+
+.cta p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 auto var(--spacing-lg) auto;
+    font-size: var(--text-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.cta .btn-primary {
+    background-color: white;
+    color: var(--color-primary-dark);
+    font-weight: var(--font-bold);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.cta .btn-primary:hover {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-accent);
+    transform: scale(1.05);
+}
+
+.cta .btn-primary::before {
+    display: none; /* Disable the standard slide hover for this specific button variant */
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+
+.footer {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-muted);
+    padding: var(--spacing-lg) var(--container-padding);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+    filter: brightness(0) invert(1); /* Turn logo white */
+    opacity: 0.8;
+    transition: opacity var(--transition-standard);
+}
+
+.footer-logo:hover {
+    opacity: 1;
+}
+
+.footer p {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+    text-align: center;
+}
+
+/* ==========================================================================
+   12. ANIMATION SYSTEM (KEYFRAMES)
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1); /* Note: Hero image has specific scale logic override */
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(0.95); }
+    50% { transform: translateY(-15px) scale(0.95); }
+    100% { transform: translateY(0px) scale(0.95); }
+}
+
+@keyframes pulseSoft {
+    0% { box-shadow: 0 0 0 0 rgba(93, 115, 126, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(93, 115, 126, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(93, 115, 126, 0); }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* ==========================================================================
+   13. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* Laptop / Desktop Small (max-width: 1024px) */
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: 2rem;
+    }
+    
+    .hero h1 {
+        font-size: 3rem;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    :root {
+        --container-padding: 1.5rem;
+    }
+    
+    /* Navbar Adjustment */
+    .navbar {
+        padding: 1rem 0;
+    }
+    
+    .nav-links {
+        display: none; /* Mobile menu implementation would typically go here, hiding for visual fidelity of request without JS toggler logic provided */
+        /* To make it usable without extra JS for menu toggling, we keep btn-contact or simplify */
+    }
+    
+    /* Simple Mobile Menu Hack for this context */
+    .nav-links {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-around;
+        box-shadow: 0 -5px 10px rgba(0,0,0,0.05);
+        z-index: 999;
+        border-top: 1px solid var(--color-border);
+    }
+    
+    .nav-links a:not(.btn-nav) {
+        font-size: 0.8rem;
+    }
+    
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 120px;
+    }
+    
+    .hero-content {
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .hero-visual {
+        justify-content: center;
+    }
+    
+    .hero-visual img {
+        width: 80%;
+    }
+    
+    .about {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+        text-align: center;
+    }
+    
+    .about-text {
+        padding-right: 0;
+    }
+    
+    .about-text h2 {
+        text-align: center;
+    }
+    
+    .about-points {
+        align-items: center;
+    }
+}
+
+/* Mobile Small (max-width: 480px) */
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .brand-name {
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================================
+   14. ACCESSIBILITY & PRINT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .navbar,
+    .hero-actions,
+    .cta,
+    #btnMore {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    h1, h2, h3 {
+        page-break-after: avoid;
+        color: black;
+    }
+    
+    img {
+        max-width: 100% !important;
+    }
+}
+
+/* ==========================================================================
+   END OF FILE
+   ========================================================================== */
